@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: energy-manufacturing-demo
+    env: python
+    buildCommand: pip install -r requirements.txt && python scripts/make_figures.py && python scripts/train_models.py
+    startCommand: uvicorn app:app --host 0.0.0.0 --port ${PORT:-7000}
+    autoDeploy: true

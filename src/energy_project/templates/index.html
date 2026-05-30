@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Energy & Manufacturing Demo</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Energy + Manufacturing</p>
+      <h1>Predictive maintenance, energy, and quality in one clean view.</h1>
+      <p class="lede">
+        This black-and-white demo scores an asset for maintenance risk, short-term energy demand,
+        and quality issues. It is intentionally simple so the workflow is easy to follow.
+      </p>
+      <div class="meta">
+        <span>FastAPI backend</span>
+        <span>ML notebook workflow</span>
+        <span>Docker-ready on port 7000</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <form id="asset-form" class="form-grid">
+        <div class="field"><label for="machine_type">Machine type</label><input id="machine_type" name="machine_type" value="CNC" /></div>
+        <div class="field"><label for="shift">Shift</label><input id="shift" name="shift" value="Day" /></div>
+        <div class="field"><label for="production_mode">Production mode</label><input id="production_mode" name="production_mode" value="Batch" /></div>
+        <div class="field"><label for="last_maintenance_type">Last maintenance type</label><input id="last_maintenance_type" name="last_maintenance_type" value="Preventive" /></div>
+        <div class="field"><label for="lubricant_quality">Lubricant quality</label><input id="lubricant_quality" name="lubricant_quality" value="Good" /></div>
+        <div class="field"><label for="calibration_status">Calibration status</label><input id="calibration_status" name="calibration_status" value="Calibrated" /></div>
+        <div class="field"><label for="plant_state">Plant state</label><input id="plant_state" name="plant_state" value="Texas" /></div>
+        <div class="field"><label for="asset_age_years">Asset age</label><input id="asset_age_years" name="asset_age_years" type="number" step="0.1" value="5" /></div>
+        <div class="field"><label for="operator_experience_years">Operator experience</label><input id="operator_experience_years" name="operator_experience_years" type="number" step="0.1" value="7" /></div>
+        <div class="field"><label for="ambient_temp_c">Ambient temperature</label><input id="ambient_temp_c" name="ambient_temp_c" type="number" step="0.1" value="25" /></div>
+        <div class="field"><label for="ambient_humidity_pct">Ambient humidity</label><input id="ambient_humidity_pct" name="ambient_humidity_pct" type="number" step="0.1" value="55" /></div>
+        <div class="field"><label for="vibration_mm_s">Vibration</label><input id="vibration_mm_s" name="vibration_mm_s" type="number" step="0.01" value="2.8" /></div>
+        <div class="field"><label for="acoustic_db">Acoustic</label><input id="acoustic_db" name="acoustic_db" type="number" step="0.1" value="76" /></div>
+        <div class="field"><label for="motor_current_a">Motor current</label><input id="motor_current_a" name="motor_current_a" type="number" step="0.01" value="11.5" /></div>
+        <div class="field"><label for="power_factor">Power factor</label><input id="power_factor" name="power_factor" type="number" step="0.001" value="0.93" /></div>
+        <div class="field"><label for="voltage_v">Voltage</label><input id="voltage_v" name="voltage_v" type="number" step="0.1" value="468" /></div>
+        <div class="field"><label for="throughput_units_hr">Throughput</label><input id="throughput_units_hr" name="throughput_units_hr" type="number" step="0.1" value="68" /></div>
+        <div class="field"><label for="cycle_time_sec">Cycle time</label><input id="cycle_time_sec" name="cycle_time_sec" type="number" step="0.1" value="42" /></div>
+        <div class="field"><label for="downtime_minutes_7d">Downtime last 7d</label><input id="downtime_minutes_7d" name="downtime_minutes_7d" type="number" step="0.1" value="35" /></div>
+        <div class="field"><label for="maintenance_days_ago">Days since maintenance</label><input id="maintenance_days_ago" name="maintenance_days_ago" type="number" step="0.1" value="18" /></div>
+        <div class="field"><label for="oil_temp_c">Oil temperature</label><input id="oil_temp_c" name="oil_temp_c" type="number" step="0.1" value="68" /></div>
+        <div class="field"><label for="bearing_temp_c">Bearing temperature</label><input id="bearing_temp_c" name="bearing_temp_c" type="number" step="0.1" value="66" /></div>
+        <div class="field"><label for="coolant_temp_c">Coolant temperature</label><input id="coolant_temp_c" name="coolant_temp_c" type="number" step="0.1" value="34" /></div>
+        <div class="field"><label for="pressure_bar">Pressure</label><input id="pressure_bar" name="pressure_bar" type="number" step="0.01" value="6.3" /></div>
+        <div class="field"><label for="rpm">RPM</label><input id="rpm" name="rpm" type="number" step="1" value="1450" /></div>
+        <div class="field"><label for="defect_rate_pct">Defect rate</label><input id="defect_rate_pct" name="defect_rate_pct" type="number" step="0.01" value="0.8" /></div>
+        <div class="field"><label for="scrap_rate_pct">Scrap rate</label><input id="scrap_rate_pct" name="scrap_rate_pct" type="number" step="0.01" value="0.6" /></div>
+        <div class="field"><label for="rework_rate_pct">Rework rate</label><input id="rework_rate_pct" name="rework_rate_pct" type="number" step="0.01" value="0.8" /></div>
+        <div class="field"><label for="quality_score">Quality score</label><input id="quality_score" name="quality_score" type="number" step="0.1" value="95" /></div>
+        <div class="field"><label for="sensor_health_pct">Sensor health</label><input id="sensor_health_pct" name="sensor_health_pct" type="number" step="0.1" value="95" /></div>
+        <div class="field"><label for="anomaly_count_24h">Anomalies 24h</label><input id="anomaly_count_24h" name="anomaly_count_24h" type="number" step="1" value="1" /></div>
+        <div class="field"><label for="energy_kwh_hour">Current energy</label><input id="energy_kwh_hour" name="energy_kwh_hour" type="number" step="0.1" value="28" /></div>
+        <div class="field"><label for="energy_baseline_kwh_hr">Energy baseline</label><input id="energy_baseline_kwh_hr" name="energy_baseline_kwh_hr" type="number" step="0.1" value="24" /></div>
+        <div class="field field-wide">
+          <button type="submit">Score asset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel results" id="results" hidden></section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
